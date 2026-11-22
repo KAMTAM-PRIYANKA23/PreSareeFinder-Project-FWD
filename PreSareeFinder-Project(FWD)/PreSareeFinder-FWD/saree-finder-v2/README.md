@@ -1,122 +1,111 @@
-# 🪷 Hyderabad Saree Finder — v2
+﻿# PreSareeFinder - Frontend Web Application
 
-A multi-page, role-based web app for browsing and managing sarees across Hyderabad stores.
+A multi-page saree discovery and shopping application developed as part of the Frontend Web Development course at KLH University.
 
----
+The application brings saree listings from multiple stores into one interface, with separate customer and store-admin experiences.
 
-## 📁 Complete File Structure
+## Project Structure
 
-```
+```text
 saree-finder-v2/
-│
-├── login.html              ← 🔑 START HERE (default entry page)
-├── signup.html             ← New customer registration
-│
-├── pages/
-│   ├── user-dashboard.html ← Customer home after login
-│   ├── sarees.html         ← Browse all sarees (search + filter)
-│   ├── wishlist.html       ← Saved sarees
-│   ├── cart.html           ← Cart + checkout
-│   ├── checkout.html       ← Order confirmed page
-│   └── admin-dashboard.html← Admin-only store management
-│
-├── css/
-│   └── styles.css          ← All styles (26 labelled sections)
-│
-└── js/
-    ├── data.js             ← Saree data, users, admins, helpers
-    ├── auth.js             ← Login, signup, sessions, route protection
-    ├── user.js             ← Cart, wishlist, saree cards, modal
-    └── admin.js            ← Admin panel: add/edit/delete sarees
+â”‚
+â”œâ”€â”€ login.html
+â”œâ”€â”€ signup.html
+â”‚
+â”œâ”€â”€ pages/
+â”‚   â”œâ”€â”€ user-dashboard.html
+â”‚   â”œâ”€â”€ sarees.html
+â”‚   â”œâ”€â”€ wishlist.html
+â”‚   â”œâ”€â”€ cart.html
+â”‚   â”œâ”€â”€ checkout.html
+â”‚   â””â”€â”€ admin-dashboard.html
+â”‚
+â”œâ”€â”€ css/
+â”‚   â””â”€â”€ styles.css
+â”‚
+â””â”€â”€ js/
+    â”œâ”€â”€ data.js
+    â”œâ”€â”€ auth.js
+    â”œâ”€â”€ user.js
+    â””â”€â”€ admin.js
 ```
 
----
+## Features
 
-## 🚀 How to Run
+### Customer Interface
 
-1. Download and unzip the project
-2. Open `login.html` in any modern browser
-3. That's it — no server or build tools required!
+- Browse a catalogue of 24 default sarees across six stores.
+- Search sarees and filter them by name, price and category.
+- View product details through a preview modal.
+- Add and remove sarees from a wishlist.
+- Manage cart items and view the order summary.
+- Continue through the demo checkout flow.
 
----
+### Store Admin Interface
 
-## 🔐 Login Credentials
+- Separate demo admin accounts for six stores.
+- View and manage saree listings for the assigned store.
+- Add new sarees with product details and images.
+- Edit existing product information.
+- Update product images, prices, discounts and stock availability.
+- Delete saree listings with a confirmation step.
 
-### Customer Accounts
-| Email | Password |
-|-------|----------|
-| user@demo.com | demo123 |
-| anita@demo.com | demo123 |
+## Stores Included
 
-### Admin Accounts (one per store)
-| Email | Password | Store |
-|-------|----------|-------|
-| admin@kalaniketan.com | admin123 | Kalaniketan (Abids) |
-| admin@pochampally.com | admin123 | Pochampally Silks (Dilsukhnagar) |
-| admin@nallisilks.com | admin123 | Nalli Silks (Ameerpet) |
-| admin@grtsilks.com | admin123 | GRT Silks (Banjara Hills) |
+- Kalaniketan
+- Chennai Shopping Mall
+- South India Shopping Mall
+- She Needs
+- Manyavar
+- Mangalya
 
----
+## Technologies Used
 
-## 🔒 Security & Role Separation
+| Technology | Purpose |
+|---|---|
+| HTML5 | Page structure and forms |
+| CSS3 | Styling and page layouts |
+| JavaScript | Application functionality |
+| DOM Manipulation | Dynamic page updates |
+| localStorage | Saving catalogue data in the browser |
+| sessionStorage | Maintaining login session details |
+| FileReader API | Reading selected image files in the browser |
 
-| Page | Who Can Access |
-|------|---------------|
-| login.html | Everyone (public) |
-| signup.html | Everyone (public) |
-| pages/user-dashboard.html | Customers only |
-| pages/sarees.html | Customers only |
-| pages/wishlist.html | Customers only |
-| pages/cart.html | Customers only |
-| pages/checkout.html | Customers only |
-| pages/admin-dashboard.html | Admins only |
+## Application Flow
 
-If a regular user tries to visit `admin-dashboard.html` directly by typing the URL, they are **immediately redirected** to `login.html` by `requireAdmin()` in `auth.js`.
+1. Customers and administrators access the application through the login page.
+2. Login details are checked against the demo account data in `data.js`.
+3. After login, users are directed to the appropriate customer or admin pages.
+4. Customers browse sarees and manage their wishlist and cart.
+5. Store administrators manage the product listings assigned to their store.
 
----
+## Running the Project
 
-## ✨ Features
+1. Open the project folder in Visual Studio Code.
+2. Open the `saree-finder-v2` folder.
+3. Open `login.html` using a browser or VS Code Live Server.
+4. Use the demo account details available in the application's login page and `js/data.js`.
 
-| Feature | Details |
-|---------|---------|
-| 🔑 Separate login | Customer vs Admin role toggle on login page |
-| 🛍 20 sarees | With real images, discounts, availability |
-| 🔍 Search & Filter | By name, price range, and category |
-| 👁 Preview Modal | Enlarged view with full details |
-| ♡ Wishlist | Saved across pages in the session |
-| 🛒 Cart + Checkout | Add, remove, order summary, place order |
-| ⚙ Admin per store | Each admin sees only their own store's sarees |
-| ➕ Add sarees | With image URL, discount, availability |
-| ✏ Edit sarees | Update price, image, discount, category |
-| 🗑 Delete sarees | With confirmation dialog |
-| 📱 Responsive | Mobile-friendly on all pages |
+## Code Organisation
 
----
+| File | Responsibility |
+|---|---|
+| `data.js` | Default saree catalogue, demo accounts, browser storage and helper functions |
+| `auth.js` | Login, registration, session handling and page access checks |
+| `user.js` | Customer-side product display, wishlist, cart and related interactions |
+| `admin.js` | Admin-side product management |
 
-## 🎨 Customising
+## Implementation Scope
 
-### Add a new saree (via code)
-Open `js/data.js` and add to the `SAREES` array:
-```js
-{ id: 21, name: "My Saree", price: 3000, originalPrice: 3500, discount: 14,
-  category: "Fancy", store: "Kalaniketan", location: "Abids, Hyderabad",
-  img: "https://your-image-url.jpg", available: true,
-  desc: "Description here." }
-```
+This project is a frontend application that uses browser storage for its demo data and login sessions.
 
-### Add a new admin store
-Open `js/data.js` and add to `ADMINS`:
-```js
-{ id: "a5", role: "admin", email: "admin@newstore.com", password: "pass123",
-  name: "Store Manager", store: "New Store Name", location: "Area, Hyderabad" }
-```
-
-### Change the brand colors
-Open `css/styles.css` and edit the `:root` block at the top of the file.
+- Authentication and page access checks are handled through client-side JavaScript.
+- Catalogue changes are stored in browser localStorage.
+- The checkout flow demonstrates the frontend process; it does not connect to a real payment gateway or backend order-processing system.
+- It does not currently use a server-side database or server-side authentication.
 
 ---
 
-## ⚠️ Disclaimer
-
-Product availability shown online may not always match real-time store availability.
-Customers are advised to contact the store directly before visiting to confirm stock.
+**Course:** Frontend Web Development
+**Programme:** B.Tech - Computer Science and Information Technology
+**Institution:** KLH University
