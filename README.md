@@ -1,4 +1,26 @@
-﻿# PreSareeFinder
+# PreSareeFinder — Frontend Application
+
+> A browser-based saree discovery and shopping experience.
+
+![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+
+## Application Architecture
+
+```mermaid
+flowchart TD
+    A[Customer Interface] --> B[JavaScript Application Logic]
+    C[Store Admin Interface] --> B
+    B --> D[Local Storage]
+    B --> E[Session Storage]
+    D --> F[Catalogue, Cart and Wishlist]
+    E --> G[Demo Login Session]
+```
+
+The application demonstrates frontend development, browser-side persistence and interactive product management without requiring a backend server.
+
+## Project Documentation
 
 A web-based saree discovery and shopping application developed as part of the Frontend Web Development course at KLH University.
 
@@ -62,3 +84,16 @@ This is a frontend demonstration using browser-side storage. It does not current
 **Course:** Frontend Web Development
 **Programme:** B.Tech - Computer Science and Information Technology
 **Institution:** KLH University
+
+
+---
+
+## Author
+
+**Kamtam Priyanka**
+
+B.Tech — Computer Science & Information Technology  
+KLH University
+
+[GitHub Portfolio](https://github.com/KAMTAM-PRIYANKA23) |
+[LinkedIn](https://www.linkedin.com/in/kamtam-priyanka-2682a6364/)
